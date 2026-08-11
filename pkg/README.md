@@ -4,6 +4,34 @@ Codex 司令模式工作流：主 agent 只做规划、派发、审查和汇报�
 
 支持 Windows、macOS、Linux，可通过 npm 一键安装，也可手动复制到任意设备。
 
+**让 Codex 更省、更快、更有秩序。** orchestrator-skill 是一个面向 Codex 的 Agent 编排 Skill：主 Agent 负责判断与调度，subagent 负责高负载读取、搜索、编辑和验证，用指挥官驱动多 agent 协作的方式显著节省模型 Token 和 API 开销，同时保住任务质量与吞吐。它面向 AI 编程、Codex Agents、大上下文代码任务、long-context 项目分析，以及所有希望降低 coding agent 成本、提升自动化效率的开发者。
+
+## Quickstart
+
+1. 安装：
+
+```bash
+npm install -g orchestrator-skill
+```
+
+2. 选择并生成 worker：
+
+```bash
+orchestrator-skill init-agent
+```
+
+3. 校验：
+
+```bash
+orchestrator-skill check
+```
+
+4. 在 Codex prompt 中带上触发词：
+
+```text
+司令模式：
+```
+
 ## 功能
 
 - 主 agent 当指挥，subagent 干活
