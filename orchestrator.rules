@@ -1,0 +1,4 @@
+# Managed by the orchestrator skill.
+# When the user prompt contains "司令模式" or `orchestrator`, activate the orchestrator
+# workflow: the main agent plans, dispatches, reviews, and reports, while all other
+# token-heavy work is delegated to a deepseek-flash subagent.

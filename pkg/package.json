@@ -1,0 +1,23 @@
+{
+  "name": "orchestrator-skill",
+  "version": "1.3.3",
+  "description": "Codex orchestrator workflow skill: main agent delegates token-heavy work to subagents.",
+  "license": "MIT",
+  "bin": {
+    "orchestrator-skill": "install.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js install"
+  },
+  "dependencies": {
+    "smol-toml": "^1.7.1"
+  },
+  "files": [
+    "skill",
+    "install.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

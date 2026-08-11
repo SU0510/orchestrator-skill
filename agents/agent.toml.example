@@ -1,0 +1,15 @@
+# Generic worker template for the orchestrator skill.
+# Do not install this file directly. Use `orchestrator-skill init-agent`
+# to generate a real agent TOML from your current config.toml.
+name = "your-agent-name"
+description = "Codex worker using YOUR_MODEL."
+developer_instructions = """
+You are a Codex subagent using YOUR_MODEL.
+Stay within the delegated task, report concrete file paths and verification results, and escalate risky decisions to the parent agent.
+Do not change unrelated files or override user-owned worktree changes.
+Do not spawn subagents.
+"""
+model = "YOUR_MODEL"
+model_provider = "YOUR_PROVIDER"
+model_reasoning_effort = "medium"
+model_context_window = 1000000
