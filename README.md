@@ -60,7 +60,7 @@ orchestrator-skill check
 不使用 npm 时，最稳的方式是**直接从 npm 官方 registry 下载 tarball**，不依赖 GitHub。需要 `curl`、`tar` 和 Node.js 18+：
 
 ```bash
-curl -fsSL https://registry.npmjs.org/orchestrator-skill/-/orchestrator-skill-1.3.5.tgz -o /tmp/orchestrator-skill.tgz \
+curl -fsSL https://registry.npmjs.org/orchestrator-skill/-/orchestrator-skill-1.3.6.tgz -o /tmp/orchestrator-skill.tgz \
   && rm -rf /tmp/orchestrator-skill-pkg \
   && mkdir -p /tmp/orchestrator-skill-pkg \
   && tar -xzf /tmp/orchestrator-skill.tgz -C /tmp/orchestrator-skill-pkg \
