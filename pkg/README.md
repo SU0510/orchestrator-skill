@@ -29,7 +29,7 @@ orchestrator-skill check
 4. 在 Codex prompt 中带上触发词：
 
 ```text
-司令模式：
+司令模式
 ```
 
 ## 功能
@@ -57,48 +57,13 @@ orchestrator-skill check
 
 ### 备用安装方式
 
-把整个 `orchestrator` 文件夹复制到 `~/.codex/skills/orchestrator`。
-
-macOS / Linux：
+不使用 npm 时，可用脚本直接安装（macOS / Linux，需要 `bash`、`curl`、`tar` 和 Node.js 18+）：
 
 ```bash
-~/.codex/skills/orchestrator/install.sh
-~/.codex/skills/orchestrator/check.sh
+curl -fsSL https://raw.githubusercontent.com/SU0510/orchestrator-skill/main/install.sh | bash
 ```
 
-备用脚本依赖 `bash`，读取配置时需要 `python3`（macOS 自带，Linux 一般已安装）。
-
-Windows：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .codex\skills\orchestrator\install.ps1
-powershell -ExecutionPolicy Bypass -File .codex\skills\orchestrator\check.ps1
-```
-
-## 使用
-
-在 Codex prompt 中加入触发词：
-
-```text
-司令模式：帮我重构这个项目的登录模块
-```
-
-或：
-
-```text
-orchestrator: refactor the login module
-```
-
-激活后，主 agent 会：
-
-1. 首次激活时完整读取一次 `SKILL.md`，确保所有规则生效
-2. 只读取一次 `~/.codex/orchestrator.json`，确认默认 worker
-3. 检查 `~/.codex/agents/<默认 worker>.toml` 是否存在
-4. 直接派出 subagent，后续不再重复展开说明
-5. 独立任务并行，依赖任务顺序执行
-6. 审查结果、合并并汇报
-
-如果主 agent 对规则不确定，允许重新读取 `SKILL.md` 对应章节，避免错误调用。
+脚本会从 npm registry 下载最新 tarball，自动装上 skill、CLI 和全局规则，安装完成后提示运行 `orchestrator-skill init-agent`。
 
 ## 初始化 worker
 
@@ -128,15 +93,16 @@ orchestrator-skill init-agent glm-5.2
 ## 切换 worker
 
 ```bash
+# 交互式：列出已有的 agent.toml 供选择
+orchestrator-skill set-agent
+
+# 或直接指定名字
 orchestrator-skill set-agent deepseek-pro
+
 orchestrator-skill check
 ```
 
-`set-agent` 只写入配置，不创建文件。如果对应的 `agent.toml` 不存在，请先运行：
-
-```bash
-orchestrator-skill init-agent
-```
+不带参数运行 `set-agent` 会列出 `~/.codex/agents/` 下已有的 `*.toml` 供选择；它只写入配置，不创建文件。如果没有任何已有 agent，会询问是否用 `init-agent` 从你的 `config.toml` 新建。
 
 ## 配置
 
@@ -168,6 +134,31 @@ model_context_window = 1000000
 
 建议使用 `orchestrator-skill init-agent` 生成，不要手动复制占位模板。
 
+## 使用
+
+在 Codex prompt 中加入触发词：
+
+```text
+用司令模式帮我重构这个项目的登录模块
+```
+
+或：
+
+```text
+use orchestrator to refactor the login module
+```
+
+激活后，主 agent 会：
+
+1. 首次激活时完整读取一次 `SKILL.md`，确保所有规则生效
+2. 只读取一次 `~/.codex/orchestrator.json`，确认默认 worker
+3. 检查 `~/.codex/agents/<默认 worker>.toml` 是否存在
+4. 直接派出 subagent，后续不再重复展开说明
+5. 独立任务并行，依赖任务顺序执行
+6. 审查结果、合并并汇报
+
+如果主 agent 对规则不确定，允许重新读取 `SKILL.md` 对应章节，避免错误调用。
+
 ## 完整命令
 
 | 命令 | 作用 |
@@ -175,7 +166,7 @@ model_context_window = 1000000
 | `orchestrator-skill install` | 安装/更新 skill 和规则 |
 | `orchestrator-skill check` | 校验安装状态 |
 | `orchestrator-skill init-agent [model]` | 从 config.toml 选择并生成 worker |
-| `orchestrator-skill set-agent <name>` | 切换默认 worker |
+| `orchestrator-skill set-agent [name]` | 交互式切换默认 worker（也支持直接指定名字） |
 
 ## 工作流说明
 

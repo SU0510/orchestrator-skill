@@ -1,6 +1,6 @@
 {
   "name": "orchestrator-skill",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "Codex orchestrator workflow skill: main agent delegates token-heavy work to subagents.",
   "license": "MIT",
   "bin": {
