@@ -43,7 +43,7 @@ orchestrator-skill check
 
 ## 安装
 
-需要 Node.js 18+ 和 npm。
+推荐使用 npm（稳定，走 npm 官方 registry 全球 CDN）。需要 Node.js 18+ 和 npm。
 
 ```bash
 npm install -g orchestrator-skill
@@ -55,15 +55,33 @@ npm install -g orchestrator-skill
 orchestrator-skill check
 ```
 
-### 备用安装方式
+### 不使用 npm 的安装
 
-不使用 npm 时，可用脚本直接安装（macOS / Linux，需要 `bash`、`curl`、`tar` 和 Node.js 18+）：
+不使用 npm 时，最稳的方式是**直接从 npm 官方 registry 下载 tarball**，不依赖 GitHub。需要 `curl`、`tar` 和 Node.js 18+：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SU0510/orchestrator-skill/main/install.sh | bash
+curl -fsSL https://registry.npmjs.org/orchestrator-skill/-/orchestrator-skill-1.3.5.tgz -o /tmp/orchestrator-skill.tgz \
+  && rm -rf /tmp/orchestrator-skill-pkg \
+  && mkdir -p /tmp/orchestrator-skill-pkg \
+  && tar -xzf /tmp/orchestrator-skill.tgz -C /tmp/orchestrator-skill-pkg \
+  && node /tmp/orchestrator-skill-pkg/package/install.js install
 ```
 
-脚本会从 npm registry 下载最新 tarball，自动装上 skill、CLI 和全局规则，安装完成后提示运行 `orchestrator-skill init-agent`。
+这条命令从 npm 官方 CDN 拉取 tarball，自动安装 skill、全局规则，并在安装完成后提示运行 `orchestrator-skill init-agent`。由于它不经过 npm 全局安装，`orchestrator-skill` 命令不会自动进入 PATH；你需要手动调用：
+
+```bash
+node /tmp/orchestrator-skill-pkg/package/install.js check
+```
+
+或在能将 Node 脚本加入 PATH 的环境中，把 `install.js` 链接为可执行命令后使用。
+
+> 另一种可选方式（稳定性依赖 GitHub raw 域名，不如 npm registry 稳定）：
+>
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/SU0510/orchestrator-skill/main/install.sh | bash
+> ```
+>
+> 该脚本会自行从 npm 官方 registry 拉取最新 tarball 安装，并额外把 `orchestrator-skill` CLI 放入 `~/.local/bin` 并加入 PATH。两者下载源都是 npm registry，区别只是入口脚本的位置。
 
 ## 初始化 worker
 
@@ -128,11 +146,10 @@ You are a Codex subagent.
 """
 model = "my-model"
 model_provider = "my-provider"
-model_reasoning_effort = "medium"
 model_context_window = 1000000
 ```
 
-建议使用 `orchestrator-skill init-agent` 生成，不要手动复制占位模板。
+`model_reasoning_effort` 是可选字段。为避免某些 provider 不支持指定的思考强度而报错，`init-agent` 生成时不再强制写入该字段，让 provider 使用自己的默认值。建议使用 `orchestrator-skill init-agent` 生成，不要手动复制占位模板。
 
 ## 使用
 
